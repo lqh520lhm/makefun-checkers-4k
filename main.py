@@ -5,9 +5,9 @@ F="abcdefgh"
 M=(1<<64)-1
 A=0x0101010101010101
 H=0x8080808080808080
-JN=[tuple((s+d,s+2*d) if c else None for d,c in ((7,s%8 and s<56),(9,s%8<7 and s<56),(-7,s%8<7 and s>7),(-9,s%8 and s>7))) for s in range(64)]
-BM=[100+(s//8)*4+(5 if s//8==0 else 0) for s in range(64)]
-BK=[300+6-abs(s%8-3)-abs(s//8-3) for s in range(64)]
+JN=[tuple((s+d,s+2*d) if 0<=s//8+(d>0)*2-1<8 and 0<=s%8+(d in(9,-7))*2-1<8 else None for d in(7,9,-7,-9)) for s in range(64)]
+BM=[100+(s//8)*4+(s<8)*5 for s in range(64)]
+BK=[200+6-abs(s%8-3)-abs(s//8-3) for s in range(64)]
 class Ab(Exception):pass
 N=[0]
 BUD=[0]
@@ -46,7 +46,7 @@ def jp(b,w,k,s,sd,pa,cp):
   if l<0 or l>63 or abs(l%8-m%8)!=1:continue
   if not(((w if sd else b)>>m)&1):continue
   if ((b|w)>>l)&1:continue
-  if (not kg) and ((sd and l//8==7) or ((not sd) and l//8==0)):
+  if not kg and l//8==(7 if sd else 0):
    o.append((pa+(l,),cp|(1<<m)));continue
   if sd:nb=(b&~(1<<s))|(1<<l);nw=w&~(1<<m)
   else:nw=(w&~(1<<s))|(1<<l);nb=b&~(1<<m)
@@ -77,7 +77,7 @@ def apply(b,w,k,sd,mv):
  if sd:nb=(b&~(1<<s))|(1<<e);nw=w&~cp
  else:nw=(w&~(1<<s))|(1<<e);nb=b&~cp
  nk=k&~(1<<s)&~cp
- if (k>>s)&1 or (sd and e//8==7) or ((not sd) and e//8==0):nk|=1<<e
+ if (k>>s)&1 or e//8==(7 if sd else 0):nk|=1<<e
  return nb,nw,nk
 def ev(b,w,k,sd):
  v=0;m=b|w
