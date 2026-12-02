@@ -6,7 +6,7 @@ M=(1<<64)-1
 A=0x0101010101010101
 H=0x8080808080808080
 JN=[tuple((s+d,s+2*d) if 0<=s//8+(d>0)*2-1<8 and 0<=s%8+(d in(9,-7))*2-1<8 else None for d in(7,9,-7,-9)) for s in range(64)]
-BM=[100+(s//8)*4+(s<8)*5 for s in range(64)]
+BM=[100+(s//8)*4+(s<8)*15 for s in range(64)]
 BK=[200+6-abs(s%8-3)-abs(s//8-3) for s in range(64)]
 class Ab(Exception):pass
 N=[0]
@@ -118,11 +118,11 @@ def sr(b,w,k,sd,d,a,be,pl,nc):
  return v
 def best(b,w,k,sd,ms,nc):
  if len(ms)==1:return ms[0]
- TT.clear();HS.clear()
- BUD[0]=8000 if (b|w).bit_count()>10 else 16000
+ if len(TT)>99999:TT.clear()
+ BUD[0]=20000 if (b|w).bit_count()>10 else 40000
  bm=ms[0]
+ N[0]=0
  for d in (2,4,6,8,10):
-  N[0]=0
   try:
    t=TT.get((b,w,k,sd))
    if t:ms.sort(key=lambda m:m==t[3],reverse=True)
