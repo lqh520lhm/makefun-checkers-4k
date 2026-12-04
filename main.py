@@ -85,7 +85,7 @@ def ev(b,w,k,sd):
   l=m&-m;s=l.bit_length()-1;m^=l
   if (b>>s)&1:v+=BK[s] if (k>>s)&1 else BM[s]
   else:v-=BK[63-s] if (k>>s)&1 else BM[63-s]
- return v if sd else -v
+ return v+4 if sd else 4-v
 def sr(b,w,k,sd,d,a,be,pl,nc):
  N[0]+=1
  if N[0]>BUD[0]:raise Ab()
